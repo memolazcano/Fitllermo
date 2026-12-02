@@ -2529,10 +2529,10 @@ function getAudioContext() {
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return null;
   try {
-    // Fuerza sesión 'playback' en iOS Safari para sonar por altavoz aunque el interruptor lateral esté en silencio
+    // Usa sesión 'ambient' para mezclar con Spotify/YouTube sin pausarlos nunca
     if ('audioSession' in navigator && navigator.audioSession) {
-      if (navigator.audioSession.type !== 'playback') {
-        navigator.audioSession.type = 'playback';
+      if (navigator.audioSession.type !== 'ambient') {
+        navigator.audioSession.type = 'ambient';
       }
     }
   } catch (e) {}
