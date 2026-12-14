@@ -1813,7 +1813,7 @@ function saveState() {
 }
 
 /* ============================================================================
-   2. DEFINICIÓN DE RUTINAS, BLOQUES Y EQUIPAMIENTO (PROGRAMA v4)
+   2. DEFINICIÓN DE RUTINAS, BLOQUES Y EQUIPAMIENTO (PROGRAMA v5)
    ============================================================================ */
 function getEffectiveWeight(weightKey, defaultWeight) {
   if (!weightKey) return 0;
@@ -1826,12 +1826,12 @@ function getEffectiveWeight(weightKey, defaultWeight) {
 
 function getAllEquipmentCatalog() {
   return [
-    { key: 'bulgara_kb_v3',   name: 'Kettlebell Sentadilla Búlgara (Rutina A · B1)', defaultWeight: 18.7, plates: '4 discos de 10 lbs (4,54 kg c/u) + mango plástico (~18,7 kg)' },
-    { key: 'curl_db_v3',      name: 'Par Mancuernas Curl Bíceps (Rutina A · B2)',    defaultWeight: 9.5,  plates: '1 disco de 2,5 kg + 1 disco de 2,0 kg por lado + barra (~9,5 kg c/u)' },
-    { key: 'lat_db_v3',       name: 'Par Mancuernas Elev. Laterales (Rutina A · B2)', defaultWeight: 4.5, plates: '1 disco de 2,0 kg por lado + barra (~4,5 kg c/u)' },
-    { key: 'crunch_plate_v3', name: 'Sobrecarga Crunches (Rutina A · C)',            defaultWeight: 6.0,  plates: '1 disco de 10 lbs (4,54 kg) + 1 disco de 1,5 kg (~6,0 kg) o + 2 discos (~7,5 kg)' },
-    { key: 'rdl_db_v3',       name: 'Par Mancuernas RDL B-Stance (Rutina B · A1)',   defaultWeight: 30.2, plates: '2 mancuernas (~15,1–15,5 kg c/u = ~30,2–31,0 kg totales): 1×10lb + 1×1,5kg + 1×1,25kg por lado' },
-    { key: 'row_db_v3',       name: 'Mancuerna Remo Unilateral (Rutina B · B1)',     defaultWeight: 16.1, plates: '1 mancuerna (~16,1–16,5 kg): cambiar 1 disco de 1,5 kg por 2,5 kg en Bloque B' }
+    { key: 'bulgara_kb_v3',   name: 'Kettlebell Sentadilla Búlgara (Rutina A · B1)',      defaultWeight: 18.7, plates: '4 discos de 10 lbs (4,54 kg c/u) + mango plástico (~0,55 kg) = 18,7 kg' },
+    { key: 'curl_db_v3',      name: 'Par Mancuernas Curl Bíceps (Rutina A · B2)',         defaultWeight: 9.2,  plates: '1 disco de 2,5 kg + 1 disco de 2,0 kg por lado + barra (~0,24 kg) = 9,2 kg c/u' },
+    { key: 'lat_db_v3',       name: 'Par Mancuernas Elev. Laterales (Rutina A · B2)',     defaultWeight: 4.2,  plates: '1 disco de 2,0 kg por lado + barra (~0,24 kg) = 4,2 kg c/u' },
+    { key: 'crunch_plate_v3', name: 'Sobrecarga Crunches brazos estirados (Rutina A · C)', defaultWeight: 4.5, plates: '1 disco de 10 lbs (4,5 kg) con brazos estirados' },
+    { key: 'rdl_db_v3',       name: 'Par Mancuernas RDL B-Stance (Rutina B · A1)',        defaultWeight: 34.6, plates: '2 mancuernas (17,3 kg c/u = 34,6 kg totales): 1×10 lb + 1×2,5 kg + 1×1,5 kg por lado + barra (~0,24 kg)' },
+    { key: 'row_db_v3',       name: 'Mancuerna Remo Unilateral (Rutina B · B1)',          defaultWeight: 17.3, plates: '1 mancuerna (17,3 kg): mismo setup preensamblado que RDL (sin cambiar discos)' }
   ];
 }
 
@@ -1847,6 +1847,8 @@ function getRoutineData(routineType, options) {
     var gripLabel = activeGrip === 'supino'
       ? 'Agarre Supino'
       : (activeGrip === 'neutro' ? 'Agarre Neutro' : 'Agarre Prono');
+    var domSetsA = rA === 3 ? 4 : rA;
+    var pushSetsA = (rA === 3 || rA === 4) ? 3 : rA;
 
     return {
       routineType: 'routineA',
@@ -1858,23 +1860,23 @@ function getRoutineData(routineType, options) {
           id: 'blockA',
           name: 'Bloque A · Biserie Principal',
           type: 'biserie',
-          rounds: rA,
+          rounds: domSetsA,
           transitionRest: rc.transition,
           exercises: [
             {
               id: 'A1_dom',
               code: 'A1',
               name: 'Dominadas (' + gripLabel + ')',
-              minReps: 6,
+              minReps: 8,
               maxReps: 10,
-              defaultReps: 8,
-              sets: rA,
+              defaultReps: 9,
+              sets: domSetsA,
               unilateral: false,
               weightKey: null,
               defaultWeight: 0,
               restAfter: rc.blockA,
               tempo: 'Bajada 2s · Subida explosiva',
-              cue: 'Alternar entre Prono/Neutro y Supino sesión por medio. Bajada en 2 s. Descanso: 75–90 s.',
+              cue: 'Alternar entre agarre Prono/Neutro y Supino sesión por medio. Bajada controlada en 2 s. Descanso: 75–90 s.',
               diagram: 'pullup',
               primaryMuscles: 'Dorsal ancho, Redondo mayor, Braquial',
               secMuscles: 'Core, Bíceps, Romboides'
@@ -1886,7 +1888,7 @@ function getRoutineData(routineType, options) {
               minReps: 8,
               maxReps: 12,
               defaultReps: 10,
-              sets: rA === 4 ? 3 : rA,
+              sets: pushSetsA,
               unilateral: false,
               weightKey: null,
               defaultWeight: 0,
@@ -1920,8 +1922,8 @@ function getRoutineData(routineType, options) {
               weightKey: 'bulgara_kb_v3',
               defaultWeight: 18.7,
               restAfter: rc.blockB,
-              tempo: 'Bajada controlada 2s',
-              cue: 'Sostener la kettlebell (~18,7 kg) en la mano opuesta a la pierna adelantada. Bajada controlada en 2 s. Descanso: 45 s entre piernas, 60 s antes de B2.',
+              tempo: 'Bajada 3s · Pausa 1–2s abajo',
+              cue: 'Sostener la kettlebell (18,7 kg) en la mano opuesta a la pierna adelantada. Bajada controlada en 3 s + pausa isométrica de 1–2 s abajo sin rebote. (Siguiente escalón: 2 mancuernas de 12,2 kg c/u al consolidar 3×12 @ RIR 1–2). Descanso: 45 s entre piernas, 60 s antes de B2.',
               diagram: 'bulgarian',
               primaryMuscles: 'Cuádriceps, Glúteo mayor',
               secMuscles: 'Glúteo medio (estabilidad)'
@@ -1936,10 +1938,10 @@ function getRoutineData(routineType, options) {
               sets: rB,
               unilateral: false,
               weightKey: 'curl_db_v3',
-              defaultWeight: 9.5,
+              defaultWeight: 9.2,
               restAfter: rc.blockB,
               tempo: '1s subida · 2s bajada',
-              cue: 'Mancuernas de 9,5 kg c/u. Codos fijos a las costillas, bajada en 2 s sin balanceo.',
+              cue: 'Mancuernas de 9,2 kg c/u. Codos fijos a las costillas, bajada en 2 s sin balanceo.',
               diagram: 'curl',
               primaryMuscles: 'Bíceps braquial, Braquial anterior',
               secMuscles: 'Supinador largo'
@@ -1953,10 +1955,10 @@ function getRoutineData(routineType, options) {
               sets: rB,
               unilateral: false,
               weightKey: 'lat_db_v3',
-              defaultWeight: 4.5,
+              defaultWeight: 4.2,
               restAfter: rc.blockB,
               tempo: 'Pausa breve arriba · 2s bajada',
-              cue: 'Mancuernas de 4,5 kg c/u. Eleva en el plano escapular sin inercia.',
+              cue: 'Mancuernas de 4,2 kg c/u. Eleva en el plano escapular sin inercia.',
               diagram: 'lateral',
               primaryMuscles: 'Deltoides lateral',
               secMuscles: 'Trapecio superior'
@@ -1973,17 +1975,17 @@ function getRoutineData(routineType, options) {
             {
               id: 'C_crunch',
               code: 'C',
-              name: 'Crunches con disco al esternón',
-              minReps: 12,
+              name: 'Crunches con brazos estirados',
+              minReps: 10,
               maxReps: 15,
-              defaultReps: 13,
+              defaultReps: 12,
               sets: rC,
               unilateral: false,
               weightKey: 'crunch_plate_v3',
-              defaultWeight: 6.0,
+              defaultWeight: 4.5,
               restAfter: rc.coreA,
-              tempo: '2s pausa arriba · 3–4s bajada',
-              cue: 'Sobrecarga de 6,0–7,5 kg. Pausa isométrica de 2 s arriba expulsando el aire y bajada en 3–4 s. Descanso: 45 s.',
+              tempo: 'Brazos estirados · 2s pausa · 3–4s bajada',
+              cue: 'Disco de 10 lbs (4,5 kg) con brazos extendidos sobre la cabeza/frente para aumentar el brazo de palanca; pausa de 2 s arriba expulsando el aire y bajada en 3–4 s. Descanso: 45 s.',
               diagram: 'crunch',
               primaryMuscles: 'Recto abdominal',
               secMuscles: 'Oblicuos internos'
@@ -2014,17 +2016,17 @@ function getRoutineData(routineType, options) {
             code: 'A1',
             name: 'Peso Muerto Rumano B-Stance (2 Mancuernas)',
             minReps: 8,
-            maxReps: 12,
-            defaultReps: 10,
+            maxReps: 10,
+            defaultReps: 9,
             sets: rA,
             unilateral: true,
             limbLabels: ['Pierna Izquierda', 'Pierna Derecha'],
             restBetweenLimbs: rc.unilateral,
             weightKey: 'rdl_db_v3',
-            defaultWeight: 30.2,
+            defaultWeight: 34.6,
             restAfter: Math.max(30, rc.blockA - 10),
-            tempo: 'Bajada 2–3s · Columna neutra',
-            cue: '2 mancuernas (~30,2–31,0 kg totales). Pierna retrasada en punta de pie; 90% de carga en talón delantero. Bajada en 2–3 s con columna neutra (consolidar 3×12 parejo antes de subir peso).',
+            tempo: 'Bajada 2–3s · Bloqueo abdominal',
+            cue: '2 mancuernas de 17,3 kg (34,6 kg totales). Pierna retrasada solo de apoyo en punta de pie; 90% de carga en talón delantero. Bajada en 2–3 s con mancuernas pegadas a muslos/espinillas, bloqueo abdominal previo y freno en el límite de flexión de cadera sin redondear la zona lumbar. Descanso: 45 s entre piernas, 60–75 s antes de A2.',
             diagram: 'rdl_bstance',
             primaryMuscles: 'Isquiosurales, Glúteo mayor',
             secMuscles: 'Erectores espinales, Core'
@@ -2068,10 +2070,10 @@ function getRoutineData(routineType, options) {
             limbLabels: ['Brazo Izquierdo', 'Brazo Derecho'],
             restBetweenLimbs: rc.unilateral,
             weightKey: 'row_db_v3',
-            defaultWeight: 16.1,
+            defaultWeight: 17.3,
             restAfter: rc.blockB,
             tempo: '1s pausa arriba · 2s bajada',
-            cue: '1 mancuerna (~16,1–16,5 kg). Apoyo en banco o silla, torso paralelo al suelo. Tirar codo hacia la cadera con 1 s de pausa isométrica arriba y bajada en 2 s sin rotar hombros.',
+            cue: '1 mancuerna (17,3 kg). Apoyo en banco o silla, torso paralelo al suelo. Tirar codo hacia la cadera con 1 s de pausa isométrica arriba y bajada en 2 s sin rotar hombros. Descanso: 45 s entre brazos, 60 s antes de B2.',
             diagram: 'kb_row',
             primaryMuscles: 'Dorsal ancho, Romboides, Deltoides post.',
             secMuscles: 'Bíceps, Core anti-rotación'
@@ -2430,7 +2432,7 @@ function shouldFlagExerciseProgression(maxReps, sets) {
   if (!Array.isArray(sets) || sets.length === 0) return false;
   var effectiveSets = sets.filter(function(s) {
     var rirStr = String(s.rir || '2');
-    return rirStr === '1' || rirStr === '2' || rirStr === '0';
+    return rirStr === '1' || rirStr === '2';
   });
   if (effectiveSets.length === 0) return false;
   var totalAvgReps = 0;
@@ -3743,7 +3745,7 @@ function renderBiomechSVG(type) {
       '<circle cx="166" cy="27" r="8.5" fill="' + cBody + '"/>' +
       '<line x1="160" y1="44" x2="168" y2="78" stroke="' + cSec + '" stroke-width="3.5" stroke-linecap="round"/>' +
       '<circle cx="169" cy="84" r="6" fill="' + cSec + '"/>' +
-      '<text x="160" y="130" fill="' + cGuide + '" font-size="9" font-family="monospace" text-anchor="middle">KB CONTRALATERAL 18.7kg · BAJADA CONTROLADA 2s</text>' +
+      '<text x="160" y="130" fill="' + cGuide + '" font-size="9" font-family="monospace" text-anchor="middle">KB CONTRALATERAL 18.7kg · BAJADA 3s + PAUSA 1–2s</text>' +
     tail;
   }
   if (type === 'curl') {
@@ -3780,7 +3782,19 @@ function renderBiomechSVG(type) {
       '<circle cx="88" cy="96" r="8.5" fill="' + cBody + '"/>' +
       '<rect x="114" y="88" width="16" height="9" rx="3" fill="' + cSec + '"/>' +
       '<path d="M98,84 Q112,76 126,84" fill="none" stroke="' + cSec + '" stroke-width="2"/>' +
-      '<text x="160" y="130" fill="' + cGuide + '" font-size="9" font-family="monospace" text-anchor="middle">DISCO AL ESTERNÓN · PAUSA 2s ARRIBA · BAJADA 3–4s</text>' +
+      '<text x="160" y="130" fill="' + cGuide + '" font-size="9" font-family="monospace" text-anchor="middle">DISCO BRAZOS ESTIRADOS 4.5kg · PAUSA 2s · BAJADA 3–4s</text>' +
+    tail;
+  }
+  if (type === 'rdl_bstance') {
+    return head +
+      '<line x1="40" y1="116" x2="280" y2="116" stroke="' + cFrame + '" stroke-width="3"/>' +
+      '<polyline points="145,114 148,88 152,64" fill="none" stroke="' + cPri + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<polyline points="118,114 134,92 152,64" fill="none" stroke="' + cJoint + '" stroke-width="4" stroke-dasharray="4,3" stroke-linecap="round"/>' +
+      '<line x1="152" y1="64" x2="214" y2="56" stroke="' + cSec + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="225" cy="54" r="8.5" fill="' + cBody + '"/>' +
+      '<line x1="205" y1="58" x2="205" y2="95" stroke="' + cBody + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="205" cy="101" r="7" fill="' + cPri + '"/>' +
+      '<text x="160" y="130" fill="' + cGuide + '" font-size="9" font-family="monospace" text-anchor="middle">90% TALÓN DELANTERO · BLOQUEO ABDOMINAL · LUMBAR NEUTRA</text>' +
     tail;
   }
   if (type === 'rdl_bstance') {
@@ -4208,7 +4222,7 @@ function renderPanelView(container) {
     '<div class="panel-section">',
       '<div class="panel-sec-title"><span>Configuración de Rutina y Series</span></div>',
       '<div class="panel-row stacked">',
-        '<div><div class="panel-lbl">Orden Semanal de Fuerza</div><div class="panel-sub">Cambiarlo aquí no archiva la semana (solo "Reiniciar Semana ⇄" cierra la semana).</div></div>',
+        '<div><div class="panel-lbl">Rutina A · Agarre Dominadas (Define B2)</div><div class="panel-sub">Prono o Neutro activan Curl Bíceps (9,2 kg); Supino activa Elev. Laterales (4,2 kg).</div></div>',
         '<div class="seg-group">',
           '<button type="button" class="seg-btn ' + (state.weekPattern === 'ABA' ? 'active' : '') + '" onclick="if(state.weekPattern!==\'ABA\')toggleWeekPatternManual()">A-B-A</button>',
           '<button type="button" class="seg-btn ' + (state.weekPattern === 'BAB' ? 'active' : '') + '" onclick="if(state.weekPattern!==\'BAB\')toggleWeekPatternManual()">B-A-B</button>',
@@ -4453,7 +4467,7 @@ function buildWeeklyReportForChat() {
         if (exId === 'B2_curl' && shouldFlagExerciseProgression(12, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
         if (exId === 'B2_lat' && shouldFlagExerciseProgression(15, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
         if (exId === 'C_crunch' && shouldFlagExerciseProgression(15, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
-        if (exId === 'B_A1_rdl' && shouldFlagExerciseProgression(12, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
+        if (exId === 'B_A1_rdl' && shouldFlagExerciseProgression(10, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
         if (exId === 'B_A2_pike' && shouldFlagExerciseProgression(12, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
         if (exId === 'B_B1_row' && shouldFlagExerciseProgression(12, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
         if ((exId === 'B_B2_diam' || exId === 'B_B2_dips') && shouldFlagExerciseProgression(12, ex.sets)) progFlag = ' [Subir carga / dificultad en proxima sesion]';
